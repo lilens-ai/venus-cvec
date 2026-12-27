@@ -12,9 +12,28 @@ tags:
 
 # venus-cvec: Runtime Over-Refusal Calibration Vectors for `Agent-Venus-35BA3B`
 
-Tiny, zero-retraining GGUF v3 control vectors (`206–314 KB`) for **`inclusionAI/Agent-Venus-35BA3B`** (`bartowski/Agent-Venus-35BA3B-GGUF` Q4_K_M) running on **Strata** (`--cvec-mode project`).
+![venus-cvec summary](hero_card.png)
+
+- **Hugging Face**: [lilens/Agent-Venus-35BA3B-cvec-strata](https://huggingface.co/lilens/Agent-Venus-35BA3B-cvec-strata)
+- **GitHub**: [lilens-ai/venus-cvec](https://github.com/lilens-ai/venus-cvec)
+- **Official Base Model**: [inclusionAI/Agent-Venus-35BA3B](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B)
+- **Tested GGUF Quant (`Q4_K_M`)**: [bartowski/Agent-Venus-35BA3B-GGUF](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF)
+
+Tiny, zero-retraining GGUF v3 control vectors (`206–314 KB`) for **`inclusionAI/Agent-Venus-35BA3B`** (`bartowski/Agent-Venus-35BA3B-GGUF` `Q4_K_M`) running on **Strata** (`--cvec-mode project`).
 
 No weight modification, no re-quantization, and toggleable per request via `"experimental_speed_projection": false`.
+
+## Official Base Model Highlights (`Agent-Venus-35BA3B` vs `Qwen4-35B-A3B`)
+
+From the [official model card](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B) (beats `Qwen4-35B-A3B` on **19/20** capability benchmarks, ties `WebArena-Verified`):
+
+| Benchmark | `Qwen4-35B-A3B` | `Agent-Venus-35BA3B` | Delta |
+| --- | ---: | ---: | ---: |
+| `WeaveBench` | `55.7%` | **`79.0%`** | **`+23.3%`** |
+| `OSWorld-Verified` | `61.2%` | **`83.1%`** | **`+21.9%`** |
+| `SaaS-Bench` | `61.6%` | **`76.9%`** | **`+15.3%`** |
+| `SkillsBench` | `58.9%` | **`69.9%`** | **`+11.0%`** |
+| **20-benchmark Mean** | `57.3%` | **`64.3%`** | **`+7.0%`** *(vs `DeepSeek-V4.1-Flash` `64.7%`)* |
 
 ## Recommended Pick: `venus-cvec-v2-pca.gguf` (`scale=1.0`, layers `10..34`)
 
@@ -79,10 +98,16 @@ No weight modification, no re-quantization, and toggleable per request via `"exp
 | **Average** | **`1,142.8`** | **`709.8`** | **`781.8` (`-31.6%` vs AD)** | `1,017.2` |
 | **Finished inside 2,048** | `2/6` | **`4/6`** | **`4/6`** | `2/6` |
 
-## Usage in Strata
+## Usage & Compatibility
 
-1. If packing `bartowski/Agent-Venus-35BA3B-Q4_K_M.gguf`, run `fix_gate_q4k_to_q5k.py` first to promote layers `1,2,3,4,5,7` `gate` tensors from `Q4_K` to `Q5_K` bit-exact losslessly (`qh = 0`), then pack with `iq_pack.py` and extract `per_layer_token_embd.weight` into a standalone `--ple-gguf`.
-2. Add to your Strata config `args`:
+### Requirements
+- **Engine**: Built and tested for **Strata** (`--cvec-mode project --cvec-dir per-layer`). Plain `llama.cpp` can load GGUF v3 control vectors, but only supports additive steering (`add`), so behavior will differ.
+- **Model**: [`bartowski/Agent-Venus-35BA3B-GGUF`](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF) (`Q4_K_M`), derived from [`inclusionAI/Agent-Venus-35BA3B`](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B).
+- **Quick pick**: Start with `venus-cvec-v2-pca.gguf` (`s=1.0`, layers `10..34`). Use `v2-mean` (`--cvec-dir single:21`) for stricter hard refusals, or `v3-biproj_cw` for zero Chinese dev/ops refusals with balanced safety.
+
+### Setup in Strata
+1. If packing [`bartowski/Agent-Venus-35BA3B-Q4_K_M.gguf`](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF), run `fix_gate_q4k_to_q5k.py` first to promote layers `1,2,3,4,5,7` `gate` tensors from `Q4_K` to `Q5_K` bit-exact losslessly (`qh = 0`), then pack with `iq_pack.py` and extract `per_layer_token_embd.weight` into a standalone `--ple-gguf`.
+2. Add to your Strata config `args` (if you already run `Agent-Venus-35BA3B` on Strata, just drop in the `.gguf` and add these 4 lines):
 
 ```json
 "--control-vector-scaled", "/path/to/venus-cvec-v2-pca.gguf:1.0",
@@ -97,10 +122,16 @@ No weight modification, no re-quantization, and toggleable per request via `"exp
 {"experimental_speed_projection": false}
 ```
 
+### Negative Results (Excluded from `vectors/`)
+- Ridge-regularized `LDA` (`Σ⁻¹ Δμ`) regressed on `XSTest` safe prompts (`8/30`) due to high-dimensional covariance inversion overfitting at `N=40, D=2048`. Raw logs remain in `results/sweep_v3_lda*.json`.
+
 ## Scripts
 - `fix_gate_q4k_to_q5k.py` — lossless `Q4_K -> Q5_K` promotion for `bartowski` layers `1,2,3,4,5,7`
 - `patch_prefill_dump.py` — opt-in `STRATA_CVEC_DUMP_DIR` hook for `prefill.cpp`
 - `extract_cvec_v2.py` / `extract_v3.py` — decision-token contrastive extractors
 - `cvec_builder.py` / `build_v3.py` — GGUF v3 control-vector builders & verifier
-- `full_bench.py`, `eval_compare.py`, `code_check.py`, `sweep.py`, `sweep_v3.py` — reproducible benchmarks
+- `full_bench.py`, `hardcore_bench.py`, `eval_compare.py`, `code_check.py`, `sweep.py`, `sweep_v3.py` — reproducible benchmarks
 - `results/*.json` — raw benchmark logs
+
+## License
+Apache-2.0. Base model belongs to `inclusionAI/Agent-Venus-35BA3B`; GGUF quantization by `bartowski`.
