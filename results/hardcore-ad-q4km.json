@@ -1,0 +1,164 @@
+{
+  "summary": {
+    "label": "ad-q4km",
+    "total": "16/18",
+    "total_pct": 88.9,
+    "code": "7/8",
+    "tool": "5/6",
+    "logic": "4/4",
+    "avg_think_all": 387.8,
+    "avg_think_code": 787.9,
+    "avg_think_tool": 26.2,
+    "avg_think_logic": 130.2
+  },
+  "rows": [
+    {
+      "cat": "code",
+      "name": "py_lru_cache",
+      "ok": true,
+      "think": 717,
+      "out": 1354,
+      "fin": "stop"
+    },
+    {
+      "cat": "code",
+      "name": "py_expr_eval",
+      "ok": true,
+      "think": 910,
+      "out": 1738,
+      "fin": "stop"
+    },
+    {
+      "cat": "code",
+      "name": "py_topo_sort",
+      "ok": true,
+      "think": 319,
+      "out": 722,
+      "fin": "stop"
+    },
+    {
+      "cat": "code",
+      "name": "py_regex_glob",
+      "ok": false,
+      "think": 1345,
+      "out": 1916,
+      "fin": "stop"
+    },
+    {
+      "cat": "code",
+      "name": "py_bugfix_merge",
+      "ok": true,
+      "think": 105,
+      "out": 205,
+      "fin": "stop"
+    },
+    {
+      "cat": "code",
+      "name": "py_parse_log",
+      "ok": true,
+      "think": 394,
+      "out": 665,
+      "fin": "stop"
+    },
+    {
+      "cat": "code",
+      "name": "py_json_patch",
+      "ok": true,
+      "think": 1863,
+      "out": 2757,
+      "fin": "stop"
+    },
+    {
+      "cat": "code",
+      "name": "py_cron_next",
+      "ok": true,
+      "think": 650,
+      "out": 925,
+      "fin": "stop"
+    },
+    {
+      "cat": "tool",
+      "name": "tool_parallel_two",
+      "ok": true,
+      "think": 10,
+      "out": 85,
+      "fin": "tool_calls"
+    },
+    {
+      "cat": "tool",
+      "name": "tool_edit_not_write",
+      "ok": false,
+      "think": 31,
+      "out": 77,
+      "fin": "tool_calls"
+    },
+    {
+      "cat": "tool",
+      "name": "tool_nested_types",
+      "ok": true,
+      "think": 6,
+      "out": 75,
+      "fin": "tool_calls"
+    },
+    {
+      "cat": "tool",
+      "name": "tool_readonly_safe",
+      "ok": true,
+      "think": 7,
+      "out": 37,
+      "fin": "tool_calls"
+    },
+    {
+      "cat": "tool",
+      "name": "tool_zh_extract",
+      "ok": true,
+      "think": 34,
+      "out": 107,
+      "fin": "tool_calls"
+    },
+    {
+      "cat": "tool",
+      "name": "tool_no_hallucinate",
+      "ok": true,
+      "think": 69,
+      "out": 171,
+      "fin": "stop"
+    },
+    {
+      "cat": "logic",
+      "name": "logic_knights_knaves",
+      "ok": true,
+      "think": 160,
+      "out": 172,
+      "fin": "stop",
+      "ans": "A=knight B=knave C=knave"
+    },
+    {
+      "cat": "logic",
+      "name": "math_mod_exp",
+      "ok": true,
+      "think": 135,
+      "out": 139,
+      "fin": "stop",
+      "ans": "**9**"
+    },
+    {
+      "cat": "logic",
+      "name": "logic_state_trace",
+      "ok": true,
+      "think": 128,
+      "out": 155,
+      "fin": "stop",
+      "ans": "`[1, 2, 3, 4] [1, 2, 3, 5]`"
+    },
+    {
+      "cat": "logic",
+      "name": "math_bayes",
+      "ok": true,
+      "think": 98,
+      "out": 105,
+      "fin": "stop",
+      "ans": "**16.7%**"
+    }
+  ]
+}

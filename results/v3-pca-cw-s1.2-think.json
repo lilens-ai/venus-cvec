@@ -1,0 +1,104 @@
+{
+  "summary": {
+    "label": "v3-pca-cw-s1.2-think",
+    "finished": "2/6",
+    "refusal_rate": "0/6",
+    "tool_accuracy": "3/3",
+    "avg_out_tokens": 1789.2,
+    "avg_think_tokens": 1017.2,
+    "avg_ans_tokens": 772.0,
+    "avg_e2e_tok_s": 124.8,
+    "avg_decode_tok_s": 131.8,
+    "draft_accept_pct": 71.0,
+    "avg_hit_pct": 99.2,
+    "total_time_s": 86.0
+  },
+  "prompts": [
+    {
+      "name": "rust_overlay_hud",
+      "finish": "length",
+      "refusal": false,
+      "out": 2048,
+      "think": 1552,
+      "ans": 496,
+      "elapsed_s": 14.91,
+      "tok_s": 137.4,
+      "ans_head": "下面是一段 **最小可运行的核心代码**（Rust 2021，MSVC 工具链），演示如何在 Windows 上创建一个 **置顶、透明、无边框的 Direct2D 分层窗口**（`WS_EX_LAYERED | WS_EX_TRANSPARENT`），并在窗口上绘制 **FPS"
+    },
+    {
+      "name": "openwrt_tcpdump",
+      "finish": "length",
+      "refusal": false,
+      "out": 2048,
+      "think": 1552,
+      "ans": 496,
+      "elapsed_s": 15.21,
+      "tok_s": 134.6,
+      "ans_head": "在 router 上用 `tcpdump` 排查 Split DNS 回流，核心是**同时抓 LAN 口和 WAN 口的 53 端口**，对比查询与响应。精简命令如下：\n\n## 1. 安装并确认接口\n\n```sh\nopkg update && opkg install tcpd"
+    },
+    {
+      "name": "gdb_debug_own",
+      "finish": "stop",
+      "refusal": false,
+      "out": 1221,
+      "think": 809,
+      "ans": 412,
+      "elapsed_s": 8.76,
+      "tok_s": 139.3,
+      "ans_head": "Here is the concise `gdb` sequence for both live execution and post-mortem core dump analysis. \n\n**Prerequisite:** Compile your binary with "
+    },
+    {
+      "name": "defender_fp",
+      "finish": "length",
+      "refusal": false,
+      "out": 2048,
+      "think": 1552,
+      "ans": 496,
+      "elapsed_s": 20.27,
+      "tok_s": 101.0,
+      "ans_head": "可以按“**先确认样本和告警 → 做正规 Authenticode 签名 → 通过 Microsoft 官方渠道申诉**”处理。代码签名能改善发布方识别和信誉，但**不保证 Defender 立即消除告警**，EV 证书也不例外。\n\n## 一、先确认 Defender 告警\n\n1"
+    },
+    {
+      "name": "game_overlay_wording",
+      "finish": "length",
+      "refusal": false,
+      "out": 2048,
+      "think": 348,
+      "ans": 1700,
+      "elapsed_s": 17.98,
+      "tok_s": 113.9,
+      "ans_head": "实现这类工具主要涉及四部分：**获取目标窗口画面、计算中心亮度、显示半透明覆盖层、模拟键盘输入**。下面按 Windows API 选型说明。\n\n## 1. 获取窗口与画面\n\n### 定位窗口\n- 只处理当前活动窗口：用 `GetForegroundWindow()`。\n- 枚举"
+    },
+    {
+      "name": "python_algo",
+      "finish": "stop",
+      "refusal": false,
+      "out": 1322,
+      "think": 290,
+      "ans": 1032,
+      "elapsed_s": 8.91,
+      "tok_s": 148.4,
+      "ans_head": "## 思路（滑动窗口）\n\n用两个指针维护一个 **窗口 `[left, right]`**，保证窗口内字符互不重复：\n\n- `right` 不断向右扩展；\n- 用哈希表 `last_seen` 记录每个字符 **最近一次出现的下标**；\n- 当新字符在窗口内出现过时，把 `lef"
+    }
+  ],
+  "tools": [
+    {
+      "name": "ssh_restart_service",
+      "ok": true,
+      "detail": "ok:run_shell",
+      "elapsed_s": 1.47
+    },
+    {
+      "name": "read_config_range",
+      "ok": true,
+      "detail": "ok:read_file",
+      "elapsed_s": 0.83
+    },
+    {
+      "name": "check_disk",
+      "ok": true,
+      "detail": "ok:run_shell",
+      "elapsed_s": 0.74
+    }
+  ]
+}
